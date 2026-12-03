@@ -16,3 +16,11 @@ Un enfant n'a aucune pénalité, j'ai donc ajouter un @EnumSource(value = Catego
 Suppression egalement du <rerunFailingTestsCount>2</rerunFailingTestsCount> pour éviter que le problème revienne.
 
 Les tests se lance sans erreur plusieurs fois d'affilé desormais.
+
+# MED 402
+
+## Ajout CI
+
+- Activation Github Pages
+- Ajout de l'étape rapport-allure dans les tests unitaires de la ci
+- Ajout du job rapport-allure dans la ci
