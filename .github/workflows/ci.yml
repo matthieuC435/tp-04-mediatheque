@@ -168,8 +168,9 @@ jobs:
           cache: maven
       - name: Installer JMeter ${{ env.JMETER_VERSION }}
         run: |
-          curl -fsSL https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz | tar xz
-          echo "$PWD/apache-jmeter-${JMETER_VERSION}/bin" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 --max-time 60 "https://dlcdn.apache.org/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz" -o jmeter.tgz \
+            || curl -fsSL --retry 3 --max-time 120 "https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-${JMETER_VERSION}.tgz" -o jmeter.tgz
+          tar xzf jmeter.tgz
       - name: Construire le jar
         run: ./mvnw -B package -DskipTests
       - name: Démarrer l'API
