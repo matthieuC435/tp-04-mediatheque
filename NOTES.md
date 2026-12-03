@@ -25,3 +25,10 @@ Les tests se lance sans erreur plusieurs fois d'affilé desormais.
 - Ajout de l'étape rapport-allure dans les tests unitaires de la ci
 - Ajout du job rapport-allure dans la ci
 
+## Rapport Allure
+
+Le rapport montre historique a chaque merge.
+
+Une tendance est plus utile que un rapport isolé car il montre la trajectoire du projet au lieu d'un instant.
+ET montre les dérive progressive et instabilité recurrente. 
+Egalement utile pour montrer la qualité fil du temps.
