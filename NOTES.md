@@ -24,3 +24,4 @@ Les tests se lance sans erreur plusieurs fois d'affilé desormais.
 - Activation Github Pages
 - Ajout de l'étape rapport-allure dans les tests unitaires de la ci
 - Ajout du job rapport-allure dans la ci
+
