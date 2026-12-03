@@ -32,3 +32,23 @@ Le rapport montre historique a chaque merge.
 Une tendance est plus utile que un rapport isolé car il montre la trajectoire du projet au lieu d'un instant.
 ET montre les dérive progressive et instabilité recurrente. 
 Egalement utile pour montrer la qualité fil du temps.
+
+# MED 403
+
+## Ajout de Promethus-docker
+
+Lancement monitoring via docker compose avec docker desktop, sur :
+http://localhost:9090 
+prometheus montre bien UP en lancant le projet mediatheque.
+
+## Requete
+
+- 1er requete : sum(rate(mediatheque_http_requests_total[1m])) : **17.149**
+- 2eme requete : sum(rate(mediatheque_http_requests_total{status=~"5.."}[1m])) / sum(rate(mediatheque_http_requests_total[1m])) : 0
+- 3eme requete : histogram_quantile(0.95, sum by (le) (rate(mediatheque_http_request_duration_seconds_bucket[1m]))) : **1.6**
+
+## Correction
+
+- Avant correction : count({__name__=~"mediatheque_http.*"}) montait en continu jusqu'a **167 591 ** 
+- Correction dans ServeurApi.java : normalisation des chemins dynamiques en **/api/documents/{code}** et **/api/adherents/{numero}/reservations**.
+- Apres correction : le nombre de series reste stable : *30* au lieu de *167 591*
